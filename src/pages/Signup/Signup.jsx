@@ -19,19 +19,17 @@ const Signup = ({ handleToken, setIsConnected }) => {
   };
 
   return (
-    <main>
-      <div className="container">
-        <h1>S'inscrire</h1>
+    <main className="auth-page">
+      <div className="app-container auth-page__container">
+        <h1 className="auth-page__title">S'inscrire</h1>
         <form
+          className="auth-form"
           onSubmit={async (event) => {
             event.preventDefault();
             // envoyer les données à l'API pour obtenir un token (qui confirmera qu'on est bien authentifié)
             // vérifie que les valeurs sont les bonnes :
             console.log(username, email, password, newsletter);
-            // déclarer une variable pour récupérer la réponse
-            // mettre le await pour attendre que la promise soit résolue
-            // donc mettre onSubmit en fonction async
-            // ne pas oublier non plus de mettre un pti try/catch
+
             try {
               const response = await axios.post(
                 "https://lereacteur-vinted-api.herokuapp.com/user/signup",
@@ -42,22 +40,16 @@ const Signup = ({ handleToken, setIsConnected }) => {
                   newsletter: newsletter,
                 },
               );
-              console.log(response.data); // {_id: '69b3e92f364b59bece8bd152', email: 'wam2@gmail.com', token: '4ZKF3wwODYbE-x3MsZhD5sUrWzhHhJYF5WZQWiEA07QulERxEREaRYkJX1tkG5bN', account: {…}}
-              // si ya un token dans la réponse
+              console.log(response.data);
               if (response.data.token) {
                 setErrorMessage("");
-                // on le stockera dans les cookies
+
                 Cookies.set("userToken", response.data.token);
-                // on change le state de connection (pour l'affichage dans le header) :
+
                 setIsConnected(response.data.token);
 
-                // optimisation en une seule fonction :
-                // handleToken(response.data.token);
-
-                // on redirige maintenant notre utilisateur vers la page home :
                 navigate("/");
               }
-              // sinon, on mettra une alerte
             } catch (error) {
               if (error.response) {
                 setErrorMessage(error.response.data.message);
@@ -99,10 +91,12 @@ const Signup = ({ handleToken, setIsConnected }) => {
             }}
           />
 
-          <button>S'inscrire</button>
+          <button className="auth-form__submit">S'inscrire</button>
         </form>
-        <Link to="/login">Tu as déjà un compte ? Connecte-toi !</Link>
-        {errorMessage && <p className="error">{errorMessage}</p>}
+        <Link to="/login" className="auth-page__switch-link">
+          Tu as déjà un compte ? Connecte-toi !
+        </Link>
+        {errorMessage && <p className="form-error-message">{errorMessage}</p>}
       </div>
     </main>
   );

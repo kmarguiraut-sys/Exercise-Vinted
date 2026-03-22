@@ -7,8 +7,6 @@ const Offer = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // console.log(useParams()); // { id : "69b178197659fbfd4f9ebe26" }
-  // destructuring direct :
   const { id } = useParams();
 
   useEffect(() => {
@@ -26,27 +24,27 @@ const Offer = () => {
     };
     fetchData();
   }, [id]);
+
   return (
-    <main className="offer">
-      <div className="container">
+    <main className="offer-page">
+      <div className="app-container">
         {isLoading ? (
           <p>Loading...</p>
         ) : (
-          <section>
+          <section className="offer-page__content">
             <img
-              className="offer-details-image"
+              className="offer-page__image"
               src={data.product_image.secure_url}
               alt="grand aperçu de l'offre"
             />
-            <aside>
-              <div className="top-details">
-                <p className="price">{data.product_price} €</p>
+            <aside className="offer-page__panel">
+              <div className="offer-page__details-top">
+                <p className="offer-page__price">{data.product_price} €</p>
                 {data.product_details.map((element, index) => {
-                  // console.log(element); // {MARQUE: 'STRADIVARIUS'}
                   const keys = Object.keys(element);
                   return (
                     <div
-                      className="details-line"
+                      className="offer-page__detail-row"
                       key={index + element[keys[0]]}
                     >
                       <p>{keys[0]}</p> <p>{element[keys[0]]}</p>
@@ -55,7 +53,7 @@ const Offer = () => {
                 })}
               </div>
 
-              <h1>{data.product_name}</h1>
+              <h1 className="offer-page__title">{data.product_name}</h1>
               <Link
                 to="/payment"
                 state={{
@@ -64,7 +62,7 @@ const Offer = () => {
                   id: data._id,
                 }}
               >
-                <button>Acheter</button>
+                <button className="offer-page__buy-button">Acheter</button>
               </Link>
             </aside>
           </section>

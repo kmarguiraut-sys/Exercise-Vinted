@@ -1,36 +1,111 @@
-.publish {
-  background-color: #ebedee;
+.publish-page {
+  min-height: calc(100vh - 98px);
+  padding: 34px 0 50px;
 }
 
-.publish form {
+.publish-page__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.publish-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
-.publish input[type="file"] {
+.publish-form input[type="file"] {
   display: none;
 }
 
-.publish section {
+.publish-form__block {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background-color: white;
-  padding: 20px;
-}
-.publish img {
-  /* width: 200px; */
-  height: 400px;
-  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e5eaed;
+  border-radius: 10px;
+  padding: 22px;
 }
 
-.publish .file-label {
+.publish-form__block--photo {
+  align-items: center;
+}
+
+.publish-form__block--photo img {
   width: 100%;
-  border: 1px dotted lightgrey;
-  height: 300px;
-  color: #7ed7db;
+  max-height: 380px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.publish-form__file-label {
+  width: 100%;
+  border: 2px dashed #9ed1d5;
+  border-radius: 10px;
+  height: 220px;
+  color: #08737d;
+  font-weight: 600;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.publish-form__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eef1f2;
+}
+
+.publish-form__row label,
+.publish-form__textarea-label {
+  color: #475258;
+  font-size: 15px;
+}
+
+.publish-form__row input,
+.publish-form textarea {
+  width: 55%;
+  border: 1px solid #d8dfe2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.publish-form textarea {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.publish-form__checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #5d6970;
+}
+
+.publish-form__checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #08737d;
+}
+
+.publish-form__submit {
+  width: 160px;
+  height: 44px;
+  border: 1px solid #08737d;
+  border-radius: 8px;
+  background: #08737d;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  align-self: flex-end;
 }

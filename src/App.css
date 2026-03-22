@@ -1,8 +1,12 @@
-.container {
+.app-container {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
+  padding: 0 24px;
 }
 
-.error {
-  color: red;
+.form-error-message {
+  color: #d7373f;
+  font-size: 13px;
+  line-height: 18px;
 }

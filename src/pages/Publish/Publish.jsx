@@ -6,17 +6,6 @@ import axios from "axios";
 
 const Publish = () => {
   const navigate = useNavigate();
-  //     {
-  //   "title": "Air Max 90",
-  //   "description": "Toutes neuves",
-  //   "price": 120,
-  //   "condition": "Neuf",
-  //   "city": "Paris",
-  //   "brand": "Nike",
-  //   "size": 44,
-  //   "color": "blue",
-  //   "picture": selectedFile // le fichier image sélectionné par l'utilisateur
-  // }
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -29,7 +18,6 @@ const Publish = () => {
   const [picture, setPicture] = useState(null);
   const [previewPicture, setPreviewPicture] = useState(null);
 
-  //   const navigate = useNavigate();
   const token = Cookies.get("userToken");
 
   const handleChange = (event, setState) => {
@@ -37,16 +25,15 @@ const Publish = () => {
   };
 
   return (
-    <main className="publish">
+    <main className="publish-page">
       {token ? (
-        <div className="container">
-          <h1>Vends tes articles</h1>
+        <div className="app-container">
+          <h1 className="publish-page__title">Vends tes articles</h1>
           <form
+            className="publish-form"
             onSubmit={async (event) => {
               event.preventDefault();
-              // créer un formdata
               const formData = new FormData();
-              // le remplir avec les données des inputs
               formData.append("title", title);
               formData.append("description", description);
               formData.append("color", color);
@@ -61,7 +48,6 @@ const Publish = () => {
                 console.log(pair[0] + ", " + pair[1]);
               }
               try {
-                // envoyer le formdata avec axios
                 const response = await axios.post(
                   "https://lereacteur-vinted-api.herokuapp.com/offer/publish",
                   formData,
@@ -78,11 +64,11 @@ const Publish = () => {
               }
             }}
           >
-            <section>
+            <section className="publish-form__block publish-form__block--photo">
               {previewPicture && (
                 <img src={previewPicture} alt="previsualisation de l'image" />
               )}
-              <label htmlFor="picture" className="file-label">
+              <label htmlFor="picture" className="publish-form__file-label">
                 + Ajoute une photo
               </label>
               <input
@@ -91,14 +77,13 @@ const Publish = () => {
                 id="picture"
                 onChange={(event) => {
                   setPicture(event.target.files[0]);
-                  // create the preview
                   const objectUrl = URL.createObjectURL(event.target.files[0]);
                   setPreviewPicture(objectUrl);
                 }}
               />
             </section>
-            <section>
-              <div>
+            <section className="publish-form__block publish-form__block--details">
+              <div className="publish-form__row">
                 <label htmlFor="title">Titre</label>
                 <input
                   type="text"
@@ -110,7 +95,9 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <label htmlFor="description">Décris ton article</label>
+              <label htmlFor="description" className="publish-form__textarea-label">
+                Décris ton article
+              </label>
               <textarea
                 name="description"
                 id="description"
@@ -120,8 +107,8 @@ const Publish = () => {
                 }}
               ></textarea>
             </section>
-            <section>
-              <div>
+            <section className="publish-form__block publish-form__block--attributes">
+              <div className="publish-form__row">
                 <label htmlFor="brand">Marque</label>
                 <input
                   type="text"
@@ -132,7 +119,7 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <div>
+              <div className="publish-form__row">
                 <label htmlFor="size">Taille</label>
                 <input
                   type="text"
@@ -143,7 +130,7 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <div>
+              <div className="publish-form__row">
                 <label htmlFor="color">Couleur</label>
                 <input
                   type="text"
@@ -154,7 +141,7 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <div>
+              <div className="publish-form__row">
                 <label htmlFor="condition">État</label>
                 <input
                   type="text"
@@ -165,7 +152,7 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <div>
+              <div className="publish-form__row">
                 <label htmlFor="city">Lieu</label>
                 <input
                   type="text"
@@ -177,8 +164,8 @@ const Publish = () => {
                 />
               </div>
             </section>
-            <section>
-              <div>
+            <section className="publish-form__block publish-form__block--price">
+              <div className="publish-form__row">
                 <label htmlFor="price">Prix</label>
                 <input
                   type="text"
@@ -189,9 +176,12 @@ const Publish = () => {
                   }}
                 />
               </div>
-              <input type="checkbox" name="trade" id="trade" />
+              <label className="publish-form__checkbox-row" htmlFor="trade">
+                <input type="checkbox" name="trade" id="trade" />
+                Je suis intéressé(e) par les échanges
+              </label>
             </section>
-            <button>Ajouter</button>
+            <button className="publish-form__submit">Ajouter</button>
           </form>
         </div>
       ) : (

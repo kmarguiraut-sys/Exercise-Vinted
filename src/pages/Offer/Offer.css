@@ -1,60 +1,80 @@
-.offer {
-  background-color: #ebedee;
-  height: 100vh;
-  padding-top: 30px;
+.offer-page {
+  min-height: calc(100vh - 98px);
+  padding: 30px 0;
 }
 
-.offer h1 {
-  font-weight: bold;
-  font-size: 18px;
-  margin-bottom: 20px;
-}
-
-.offer section {
+.offer-page__content {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 44px;
+  align-items: flex-start;
 }
 
-.offer .offer-details-image {
-  height: 600px;
+.offer-page__image {
+  width: 720px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
-.offer aside {
-  width: 400px;
-  height: 600px;
-  background-color: white;
-  padding: 40px;
+.offer-page__panel {
+  width: 420px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5eaed;
+  padding: 36px;
 }
 
-.top-details {
-  border-bottom: 1px solid lightgray;
-  padding-bottom: 50px;
-  margin-bottom: 40px;
+.offer-page__details-top {
+  border-bottom: 1px solid #e9edee;
+  padding-bottom: 34px;
+  margin-bottom: 32px;
 }
-.offer .price {
-  font-size: 24px;
+
+.offer-page__price {
+  font-size: 30px;
   color: #111111;
-  line-height: 32px;
+  line-height: 34px;
   margin-bottom: 20px;
 }
 
-.details-line {
+.offer-page__detail-row {
   display: flex;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
 }
-.details-line p {
+
+.offer-page__detail-row p {
   flex: 1;
   font-size: 14px;
 }
-.details-line p:first-child {
-  color: #999999;
+
+.offer-page__detail-row p:first-child {
+  color: #8d9aa0;
 }
 
-.offer aside button {
+.offer-page__title {
+  font-weight: 700;
+  font-size: 21px;
+  margin-bottom: 26px;
+}
+
+.offer-page__buy-button {
   width: 100%;
-  height: 40px;
-  background-color: #09b1ba;
-  color: white;
-  border-radius: 5px;
+  height: 44px;
+  border-radius: 10px;
   border: none;
+  background: #08737d;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .offer-page__content {
+    flex-direction: column;
+  }
+
+  .offer-page__panel {
+    width: 100%;
+  }
 }

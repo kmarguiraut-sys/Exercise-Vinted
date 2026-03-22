@@ -11,42 +11,38 @@ const stripePromise = loadStripe(
 
 const Payment = () => {
   const location = useLocation();
-  //   console.log(location.state); // { price : 28, title: "Jersey cuello romantico Springfield"}
   const { price, title, id } = location.state;
   const token = Cookies.get("userToken");
 
   const options = {
-    // Type de transaction
     mode: "payment",
-    // Montant de la transaction en centimes !!!!
+
     amount: price * 100,
-    // Devise de la transaction
+
     currency: "eur",
-    // On peut customiser l'apparence ici
-    appearance: {
-      /*...*/
-    },
+
+    appearance: {},
   };
 
   return token ? (
-    <main className="payment">
-      <section>
-        <h1>Résumé de la commande</h1>
-        <div>
+    <main className="payment-page">
+      <section className="payment-page__summary">
+        <h1 className="payment-page__title">Résumé de la commande</h1>
+        <div className="payment-page__line">
           <p>Commande</p> <p>{price.toFixed(2)} €</p>
         </div>
-        <div>
+        <div className="payment-page__line">
           <p>Frais de protection acheteur</p> <p>{(0.4).toFixed(2)} €</p>
         </div>
-        <div>
+        <div className="payment-page__line">
           <p>Frais de port</p> <p>{(0.8).toFixed(2)} €</p>
         </div>
       </section>
-      <section>
-        <div>
+      <section className="payment-page__checkout">
+        <div className="payment-page__line payment-page__line--total">
           <p>Total</p> <p>{(price + 1.2).toFixed(2)} €</p>
         </div>
-        <p className="purchase-label">
+        <p className="payment-page__description">
           Il ne vous reste plus qu'un étape pour vous offrir{" "}
           <span>{title}</span>. Vous allez payer {(price + 1.2).toFixed(2)} €
           (frais de protection et frais de port inclus).

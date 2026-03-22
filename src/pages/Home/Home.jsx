@@ -31,7 +31,6 @@ const Home = ({ title, priceMin, priceMax }) => {
         const response = await axios.get(
           "https://lereacteur-vinted-api.herokuapp.com/offers" + filters,
         );
-        // console.log(response.data); // {count: 32, offers: Array(32)}
         setData(response.data);
         setIsLoading(false);
       } catch (error) {
@@ -39,79 +38,48 @@ const Home = ({ title, priceMin, priceMax }) => {
       }
     };
     fetchData();
-    // sera déclenché à la destruction du composant :
-    // return () => {
-    //   clearInterval()
-    // }
   }, [title, priceMin, priceMax]);
 
   return (
-    <main className="home">
-      <div className="container">
+    <main className="catalog-page">
+      <div className="app-container">
         {isLoading ? (
-          <p>Loading...</p>
+          <p className="catalog-page__loading">Loading...</p>
         ) : (
-          <section>
+          <section className="catalog-grid">
             {data.offers.map((element) => {
-              // console.log(element);
-              // {
-              //     "_id": "69b178197659fbfd4f9ebe26",
-              //     "product_name": "Vestido",
-              //     "product_description": "Vestido camisero estampado, tegido fluido satinado, talla S.",
-              //     "product_price": 25,
-              //     "product_details": [
-              //         {
-              //             "MARQUE": "STRADIVARIUS"
-              //         },
-              //         {
-              //             "ÉTAT": "NEUF AVEC ÉTIQUETTE"
-              //         },
-              //         {
-              //             "COULEUR": "MULTICOLORE"
-              //         },
-              //         {
-              //             "EMPLACEMENT": " ANDALUCÍA, ESPAÑA"
-              //         }
-              //     ],
-              //     "product_pictures": [
-              //     ],
-              //     "owner": {
-              //         "account": {
-              //             "username": "Eudora51",
-              //             "avatar": {
-              //                 "secure_url": "https://res.cloudinary.com/lereacteur/image/upload/v1773238290/api/vinted-v2/users/69b178117659fbfd4f9ebe0b/avatar.png",
-              //             }
-              //         },
-              //         "_id": "69b178117659fbfd4f9ebe0b"
-              //     },
-              //     "product_image": {
-              //         "secure_url": "https://res.cloudinary.com/lereacteur/image/upload/v1773238297/api/vinted-v2/offers/69b178197659fbfd4f9ebe26/preview.jpg",
-              //     }
-              // }
+              const brand =
+                element.product_details.find((detail) => detail.MARQUE)?.MARQUE ||
+                "";
+              const size =
+                element.product_details.find((detail) => detail.TAILLE)?.TAILLE ||
+                "";
+
               return (
-                <Link to={"/offers/" + element._id} key={element._id}>
-                  <article>
-                    <div className="owner-profile">
-                      {/* petite sécurisation au cas où l'utilisateur n'a pas d'avatar : */}
+                <Link
+                  to={"/offers/" + element._id}
+                  key={element._id}
+                  className="catalog-card-link"
+                >
+                  <article className="catalog-card">
+                    <div className="catalog-card__owner">
                       {element.owner.account.avatar && (
                         <img
                           src={element.owner.account.avatar.secure_url}
-                          alt="portrait de l'ouner"
+                          alt="portrait de l'utilisateur"
                         />
                       )}
 
                       <p>{element.owner.account.username}</p>
                     </div>
                     <img
+                      className="catalog-card__image"
                       src={element.product_image.secure_url}
                       alt="aperçu de l'offre"
                     />
-                    <p>{element.product_price} €</p>
-                    <p>{element.product_details[0].MARQUE}</p>
-                    <p>
-                      {element.product_details[1].TAILLE &&
-                        element.product_details[1].TAILLE}
-                    </p>
+                    <p className="catalog-card__price">{element.product_price} €</p>
+                    <p className="catalog-card__meta">{brand}</p>
+                    <p className="catalog-card__meta">{size}</p>
                   </article>
                 </Link>
               );

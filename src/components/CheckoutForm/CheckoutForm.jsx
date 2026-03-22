@@ -83,20 +83,36 @@ const CheckoutForm = ({ title, price }) => {
   };
 
   return completed ? (
-    <div>
-      <p>Paiement effectué ! Félicitations.</p>
+    <div className="checkout-card checkout-card--success">
+      <p className="checkout-card__title">Paiement confirmé</p>
+      <p className="checkout-card__text">
+        Merci, votre commande a bien été validée.
+      </p>
       <p>
-        <Link to="/">Continuer vos achats</Link>
+        <Link to="/" className="checkout-card__back-link">
+          Continuer vos achats
+        </Link>
       </p>
     </div>
   ) : (
-    <form onSubmit={handleSubmit}>
+    <form className="checkout-card" onSubmit={handleSubmit}>
+      <p className="checkout-card__title">Paiement sécurisé</p>
+      <p className="checkout-card__text">
+        Vos informations sont chiffrées et traitées par Stripe.
+      </p>
+
       <PaymentElement />
-      <button type="submit" disabled={!stripe || !elements || isLoading}>
-        Pay
+
+      <button
+        className="checkout-card__submit"
+        type="submit"
+        disabled={!stripe || !elements || isLoading}
+      >
+        {isLoading ? "Paiement en cours..." : "Payer maintenant"}
       </button>
+
       {/* Éventuel message d'erreur */}
-      {errorMessage && <p>{errorMessage}</p>}
+      {errorMessage && <p className="checkout-card__error">{errorMessage}</p>}
     </form>
   );
 };

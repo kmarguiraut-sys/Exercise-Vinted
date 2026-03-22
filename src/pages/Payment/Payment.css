@@ -1,36 +1,56 @@
-.payment {
-  background-color: #ebedee;
+.payment-page {
+  min-height: calc(100vh - 98px);
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 30px;
-  height: calc(100vh - 120px);
+  padding: 36px 16px;
 }
 
-.payment section {
-  width: 800px;
-  background-color: white;
-  padding: 30px;
+.payment-page__summary,
+.payment-page__checkout {
+  width: min(800px, 100%);
+  background: #fff;
+  border: 1px solid #e5eaed;
+  padding: 28px;
 }
 
-.payment section:first-child {
-  border-bottom: 1px solid lightgrey;
+.payment-page__summary {
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
 }
 
-.payment h1 {
-  margin-bottom: 40px;
+.payment-page__checkout {
+  border-radius: 0 0 12px 12px;
 }
 
-.payment section > div {
+.payment-page__title {
+  margin-bottom: 34px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.payment-page__line {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  color: #5f6c72;
 }
 
-.payment span {
-  font-weight: bold;
+.payment-page__line--total {
+  border-bottom: 1px solid #e9eeef;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  color: #2a2a2a;
+  font-weight: 700;
 }
-.payment .purchase-label {
-  margin-bottom: 20px;
-  text-align: justify;
+
+.payment-page__description {
+  margin-bottom: 22px;
+  text-align: left;
+  line-height: 22px;
+  color: #4e5a60;
+}
+
+.payment-page__description span {
+  font-weight: 700;
 }

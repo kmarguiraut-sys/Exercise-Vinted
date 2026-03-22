@@ -6,19 +6,18 @@ import "./Login.css";
 
 const Login = ({ setIsConnected }) => {
   const navigate = useNavigate();
-  // useLocation permet de récupérer les informations de navigation de l'utilisateur :
   const location = useLocation();
-  // console.log(location); // {pathname: '/login', search: '', hash: '', state: { from: "/publish" }, key: 'ud8w1n4w', …}
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
   return (
-    <main>
-      <div className="container">
-        <h1>Se connecter</h1>
+    <main className="auth-page">
+      <div className="app-container auth-page__container">
+        <h1 className="auth-page__title">Se connecter</h1>
         <form
+          className="auth-form"
           onSubmit={async (event) => {
             event.preventDefault();
             try {
@@ -32,7 +31,6 @@ const Login = ({ setIsConnected }) => {
               console.log(response.data);
               if (response.data.token) {
                 Cookies.set("userToken", response.data.token);
-                // on change le state de connection (pour l'affichage dans le header) :
                 setIsConnected(response.data.token);
 
                 // optimisation via une fonction :
@@ -69,10 +67,12 @@ const Login = ({ setIsConnected }) => {
             }}
           />
 
-          <button>Se connecter</button>
+          <button className="auth-form__submit">Se connecter</button>
         </form>
-        <Link to="/signup">Pas encore de compte ? Inscris-toi !</Link>
-        {errorMessage && <p className="error">{errorMessage}</p>}
+        <Link to="/signup" className="auth-page__switch-link">
+          Pas encore de compte ? Inscris-toi !
+        </Link>
+        {errorMessage && <p className="form-error-message">{errorMessage}</p>}
       </div>
     </main>
   );

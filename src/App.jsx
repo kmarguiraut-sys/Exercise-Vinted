@@ -74,7 +74,7 @@ function App() {
         <Route
           path="*"
           element={
-            <div className="container">Vous n'êtes pas censés etre ici</div>
+            <div className="app-container">Vous n'êtes pas censés etre ici</div>
           }
         />
       </Routes>
